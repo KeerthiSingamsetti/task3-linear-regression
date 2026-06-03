@@ -104,3 +104,15 @@ coef_df = pd.DataFrame({
     'Coefficient': multi_model.coef_
 })
 print(coef_df)
+
+# ── 6. Coefficient Bar Chart ────────────────────────────────
+plt.figure(figsize=(10, 6))
+colors = ['green' if c > 0 else 'red' for c in multi_model.coef_]
+plt.barh(X_multi.columns, multi_model.coef_, color=colors)
+plt.xlabel("Coefficient Value")
+plt.ylabel("Feature")
+plt.title("Feature Coefficients - Multiple Linear Regression")
+plt.tight_layout()
+plt.savefig("coefficient_plot.png")
+plt.show()
+print("Coefficient bar chart saved!")
